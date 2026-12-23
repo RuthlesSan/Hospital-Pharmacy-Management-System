@@ -1,0 +1,6 @@
+target/
+build_log.txt
+credentials.json
+tokens/
+*.class
+dependency-reduced-pom.xml

@@ -42,8 +42,8 @@ public class HospitalPharmacyApp {
 
     // ------------ CONFIG -------------
     private static final String MYSQL_URL = "jdbc:mysql://localhost:3306/hospital_pharmacy";
-    private static final String MYSQL_USER = "root";
-    private static final String MYSQL_PASS = "SRMISTktr999$"; // change to your password
+    private static final String MYSQL_USER = System.getenv().getOrDefault("DB_USER", "root");
+    private static final String MYSQL_PASS = System.getenv().getOrDefault("DB_PASSWORD", "");
     private static Connection conn;
 
     private static JFrame frame;

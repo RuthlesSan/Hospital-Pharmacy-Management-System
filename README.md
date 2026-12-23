@@ -1,115 +1,51 @@
-💊Hospital Pharmacy Management System
+# Hospital Pharmacy Management System
 
-A Java-based desktop application that helps hospitals manage patients, medicines, and prescription allotments efficiently. It connects to a MySQL database for secure data storage and integrates with Google Calendar API to schedule automatic medicine refill reminders.
+A Java Swing desktop app for managing hospital patients, medicine stock and medicine allotments. It stores data in MySQL and adds refill reminders to Google Calendar.
 
-🧩 Features
+## Features
 
-Admin & Patient login system
+- Separate admin and patient logins
+- Add medicines, view stock and allot medicines to patients
+- Automatic refill reminders through the Google Calendar API
 
-Add, view, and allot medicines
+## Tech stack
 
-Automatic Google Calendar reminders for refills
+Java 17, Swing, MySQL (JDBC), Google Calendar API, Maven
 
-Real-time medicine inventory tracking
+## Run it
 
-Input validation and data consistency checks
+You need JDK 17 or later, Maven and MySQL.
 
-Simple, interactive GUI built with Java Swing
+1. Create the database:
 
-🛠️ Tech Stack
+   ```sql
+   CREATE DATABASE hospital_pharmacy;
+   ```
 
-Language: Java
+2. Set your MySQL login in PowerShell. `DB_USER` defaults to `root`.
 
-Database: MySQL
+   ```powershell
+   $env:DB_USER = "root"
+   $env:DB_PASSWORD = "your-mysql-password"
+   ```
 
-UI Framework: Swing
+3. For calendar reminders, create an OAuth client in Google Cloud and save it as `src/main/resources/credentials.json`. Never commit this file.
 
-Build Tool: Apache Maven
+4. Build and run:
 
-Integration: Google Calendar API
+   ```powershell
+   mvn clean package
+   java -jar target/pharmacy-reminder-1.0-SNAPSHOT-shaded.jar
+   ```
 
-📁 Repository Structure
-📦 HospitalPharmacyApp/
-├── HospitalPharmacyApp.java     # Main source file
-├── pom.xml                      # Maven configuration file
-├── mysql-connector-java.jar     # JDBC driver (if not managed by Maven)
-├── run_app.bat                  # Batch file to run the program easily
+   On Windows you can run `runPharmacyApp.bat` instead.
 
-⚙️ Installation & Setup
-1. Install Java & MySQL
+The tables are created on first run.
 
-Install Java JDK 17+
+## Limitations
 
-Install MySQL Server
+This is a university project. Do not use it with real patient data: account passwords are not hashed.
 
-Create a database named:
+## Team
 
-CREATE DATABASE hospital_pharmacy;
-
-2. Install Apache Maven
-
-If Maven isn’t installed, run:
-
-# Windows (using Chocolatey)
-choco install maven
-
-# macOS
-brew install maven
-
-# Linux (Debian/Ubuntu)
-sudo apt install maven
-
-
-Verify installation:
-
-mvn -v
-
-🚀 How to Run the Application
-
-Clone the repository
-
-git clone https://github.com/yourusername/HospitalPharmacyApp.git
-cd HospitalPharmacyApp
-
-
-Compile and package using Maven
-
-mvn clean package
-
-
-Run the application
-
-Option 1: Run via Maven
-
-mvn exec:java -Dexec.mainClass="com.hospital.HospitalPharmacyApp"
-
-
-Option 2: Run using the batch file
-
-run_app.bat
-
-🔑 Default Credentials
-Role	Username	Password
-Admin	admin	123
-🌐 Google Calendar Integration
-
-Requires a valid Google Cloud API credential file named credentials.json.
-
-Place it in the resources folder or the same directory as the .java file.
-
-The app will prompt for Google authorization during the first run.
-
-🧰 Troubleshooting
-
-ClassNotFoundException: com.mysql.cj.jdbc.Driver
-→ Add the MySQL connector JAR manually or include it via Maven.
-
-Access denied for user 'root'@'localhost'
-→ Update your MySQL username and password inside HospitalPharmacyApp.java.
-
-🩺 Author
-
-V Sanjay Raj
-CS Engineering Student | Tech Enthusiast
-
-✅ This project demonstrates Java-Maven integration with MySQL and Google APIs, showcasing GUI-based hospital management with automated scheduling and reminders.
+V Sanjay Raj, Sivaguru Adaikkalam and Hemanthu M K. SRM Institute of Science and Technology, 2025.
